@@ -1,215 +1,144 @@
+/*
+ * Additions to the mkdocs-shadcn theme. Colors come from the theme's own
+ * variables, so light and dark mode both work.
+ */
+
+/* ---------- Page titles and long text ---------- */
+
+/* The theme breaks titles in the middle of words. */
+article #page-header h1 {
+  word-break: normal;
+  overflow-wrap: anywhere;
+}
+
+/* The theme hides the content's own title but keeps a large gap after it. */
+article .typography > h1 + h2 {
+  margin-top: 0;
+}
+
+/* Keep long commands and URLs from stretching the page on phones. */
+article code:not(pre code) {
+  overflow-wrap: anywhere;
+}
+
+/* ---------- Callouts ---------- */
+
+article .admonition > p.admonition-title {
+  display: block;
+  margin-bottom: 0.25rem;
+}
+
+/* The theme leaves these types plain. */
 :root {
-  --cc-bg: #f8f7f4;
-  --cc-surface: #ffffff;
-  --cc-surface-soft: #f2efe8;
-  --cc-border: #d9d3c4;
-  --cc-text: #1e2430;
-  --cc-text-muted: #4d596c;
-  --cc-link: #1e5a96;
-  --cc-link-hover: #164673;
-  --cc-accent: #b78a25;
-  --cc-accent-soft: #f5edd9;
-  --cc-success-bg: #eaf6ee;
-  --cc-success-border: #4e8a62;
-  --cc-tip-bg: #e8f2fb;
-  --cc-tip-border: #3e6f9e;
-  --cc-warn-bg: #fff3df;
-  --cc-warn-border: #b06e1b;
-  --cc-danger-bg: #fdecec;
-  --cc-danger-border: #b24d4d;
-  --cc-radius-sm: 6px;
-  --cc-radius-md: 10px;
-  --cc-shadow-soft: 0 2px 14px rgba(22, 32, 50, 0.06);
+  --cc-note: #2563a8;
+  --cc-tip: #0f766e;
+  --cc-question: #6d4aa8;
 }
 
-html,
-body {
-  background: linear-gradient(180deg, #fcfbf8 0%, var(--cc-bg) 100%);
-  color: var(--cc-text);
+.dark {
+  --cc-note: #7db7e8;
+  --cc-tip: #6cc7bd;
+  --cc-question: #bda4e6;
 }
 
-body {
-  font-family: "Segoe UI", "Aptos", "Helvetica Neue", Helvetica, Arial, sans-serif;
-  line-height: 1.65;
-  text-rendering: optimizeLegibility;
+article .admonition.note > .admonition-title,
+article details.note > summary {
+  color: var(--cc-note);
 }
 
-.container {
-  max-width: 1120px;
+article .admonition.tip > .admonition-title,
+article details.tip > summary {
+  color: var(--cc-tip);
 }
 
-h1,
-h2,
-h3,
-h4 {
-  color: #172133;
-  letter-spacing: -0.01em;
+article .admonition.question > .admonition-title,
+article details.question > summary {
+  color: var(--cc-question);
 }
 
-h1 {
-  font-size: clamp(2rem, 3.6vw, 2.8rem);
-  font-weight: 700;
-  margin-bottom: 0.9rem;
+/* ---------- Code block titles ---------- */
+
+article .codehilite > .filename {
+  display: block;
+  padding: 0.5rem 1rem;
+  border-bottom: 1px solid var(--border);
+  color: var(--muted-foreground);
+  font-size: 0.8rem;
+  font-weight: 500;
 }
 
-h2 {
-  font-size: clamp(1.35rem, 2.4vw, 1.95rem);
-  margin-top: 2.1rem;
-  margin-bottom: 0.8rem;
-  padding-top: 0.2rem;
-  border-top: 1px solid #e7e2d7;
+/* ---------- Task lists ---------- */
+
+article .task-list {
+  list-style: none;
+  margin-left: 0;
 }
 
-h3 {
-  font-size: clamp(1.1rem, 1.8vw, 1.35rem);
-  margin-top: 1.6rem;
+article .task-list-control input {
+  margin-right: 0.4rem;
+  accent-color: var(--primary);
 }
 
-p,
-li,
-td,
-th {
-  color: var(--cc-text);
+/* ---------- Mermaid diagrams ---------- */
+
+/* Until it is drawn, show the source the way a code block would look. */
+article .mermaid {
+  overflow-x: auto;
+  white-space: pre;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 13px;
 }
 
-a {
-  color: var(--cc-link);
-  text-decoration-thickness: 0.08em;
-  text-underline-offset: 0.14em;
+article .mermaid.mermaid-ready {
+  white-space: normal;
+  text-align: center;
 }
 
-a:hover,
-a:focus {
-  color: var(--cc-link-hover);
-}
+/* ---------- Phones ---------- */
 
-code {
-  color: #1f3650;
-  background: #edf2f7;
-  border: 1px solid #d5dbe3;
-  border-radius: var(--cc-radius-sm);
-  padding: 0.15rem 0.38rem;
-  font-size: 0.92em;
-}
-
-pre {
-  border: 1px solid #c9d4df;
-  border-radius: var(--cc-radius-md);
-  box-shadow: var(--cc-shadow-soft);
-}
-
-pre code {
-  border: 0;
-  background: transparent;
-  padding: 0;
-}
-
-blockquote {
-  border-left: 4px solid var(--cc-accent);
-  background: var(--cc-accent-soft);
-  padding: 0.85rem 1rem;
-  border-radius: 0 var(--cc-radius-sm) var(--cc-radius-sm) 0;
-  color: #253247;
-}
-
-table {
-  border-collapse: separate;
-  border-spacing: 0;
-  border: 1px solid var(--cc-border);
-  border-radius: var(--cc-radius-md);
-  overflow: hidden;
-  background: var(--cc-surface);
-}
-
-thead th {
-  background: #eef2f7;
-  color: #1b2a40;
-  border-bottom: 1px solid var(--cc-border);
-}
-
-tbody tr:nth-child(even) {
-  background: var(--cc-surface-soft);
-}
-
-tbody tr:hover {
-  background: #e9f0f7;
-}
-
-hr {
-  border-top: 1px solid #dfd8ca;
-}
-
-.admonition {
-  border-radius: var(--cc-radius-md);
-  border: 1px solid var(--cc-border);
-  box-shadow: var(--cc-shadow-soft);
-}
-
-.admonition.success {
-  background: var(--cc-success-bg);
-  border-color: var(--cc-success-border);
-}
-
-.admonition.tip,
-.admonition.note,
-.admonition.info {
-  background: var(--cc-tip-bg);
-  border-color: var(--cc-tip-border);
-}
-
-.admonition.warning,
-.admonition.caution {
-  background: var(--cc-warn-bg);
-  border-color: var(--cc-warn-border);
-}
-
-.admonition.danger,
-.admonition.error {
-  background: var(--cc-danger-bg);
-  border-color: var(--cc-danger-border);
-}
-
-.navbar,
-.bs-sidebar,
-.dropdown-menu {
-  background: var(--cc-surface);
-}
-
-.bs-sidebar {
-  border: 1px solid var(--cc-border);
-  border-radius: var(--cc-radius-md);
-  padding: 0.5rem;
-}
-
-.bs-sidebar .nav > li > a {
-  border-radius: var(--cc-radius-sm);
-  color: var(--cc-text-muted);
-}
-
-.bs-sidebar .nav > li > a:hover,
-.bs-sidebar .nav > li.active > a {
-  background: #e8f0f7;
-  color: #183654;
-}
-
-.pagination > li > a,
-.pagination > li > span {
-  color: var(--cc-link);
-  border-color: var(--cc-border);
-}
-
-.pagination > .active > a,
-.pagination > .active > span {
-  background: var(--cc-link);
-  border-color: var(--cc-link);
-}
-
-@media (max-width: 991px) {
-  h2 {
-    margin-top: 1.7rem;
+/* The theme hides search on phones; show it and fit its dialog on screen. */
+@media (max-width: 767.98px) {
+  header div:has(> button.search),
+  header div:has(> div > button.search) {
+    display: flex;
+    flex: none;
+    width: auto;
   }
 
-  .bs-sidebar {
-    margin-top: 1rem;
+  header button.search {
+    width: auto;
+    padding-left: 0.6rem;
+    padding-right: 0.6rem;
   }
+
+  /* Make room for search: keep the menu icon, drop the word beside it. */
+  #burger-button > span {
+    display: none;
+  }
+
+  /* Wrap long page names instead of running off the screen. */
+  #bottom-sidebar {
+    min-width: 0 !important;
+    width: 100vw;
+    max-width: 100vw;
+  }
+
+  #bottom-sidebar [data-slot="popover-content"] {
+    width: 100%;
+  }
+
+  #search-dialog {
+    width: calc(100vw - 2rem);
+    max-width: none;
+  }
+
+  #search-dialog > div {
+    width: 100%;
+  }
+}
+
+/* The phone menu lists only direct pages, so a section that holds nothing but
+   sub-sections (Explore by Domain) would be an empty heading. */
+#bottom-sidebar .gap-8 > div:not(:has(a)) {
+  display: none;
 }

@@ -1,6 +1,6 @@
 # Code and Camera
 
-A portfolio and knowledge-sharing site built with MkDocs Material, covering home lab infrastructure, AI-assisted development, gardening automation, and more.
+A portfolio and knowledge-sharing site built with MkDocs, covering home lab infrastructure, AI-assisted development, gardening automation, and more.
 
 **Live site**: [codeandcamera.me](https://codeandcamera.me/)
 
@@ -23,7 +23,7 @@ codeandcamera/
 │   └── workflows/ci.yml       # CI/CD: strict build + deploy to GitHub Pages
 ├── docs/
 │   ├── index.md                # Homepage
-│   ├── stylesheets/extra.css   # Custom CSS (indigo/yellow theme)
+│   ├── stylesheets/extra.css   # Small additions to the theme
 │   ├── homelab/                # Home lab posts
 │   ├── ai/                     # AI & ML posts
 │   ├── gardening/              # Gardening automation (planned)
@@ -36,13 +36,12 @@ codeandcamera/
 
 ## Features
 
-- **Material for MkDocs** (v9.6.14) with custom indigo/yellow color scheme
-- **Dark/Light Mode** with automatic system preference toggle
+- **[mkdocs-shadcn](https://asiffer.github.io/mkdocs-shadcn/) theme** with a clean black-and-white look
+- **Dark/Light Mode** that follows the system preference, with a manual toggle
 - **Full-text search** with highlighting and suggestions
 - **Mermaid diagrams** for architecture and workflow visualizations
 - **Content tabs** for multi-platform instructions
-- **Code blocks** with syntax highlighting, line numbers, and copy button
-- **Tag system** for browsing content by topic
+- **Code blocks** with syntax highlighting, titles, and copy button
 - **CI/CD** via GitHub Actions with `--strict` build validation
 
 ## Local Development

@@ -2,11 +2,11 @@
 
 ## Project Overview
 
-**Code and Camera** is a comprehensive documentation site built with MkDocs and the Material theme. It covers hands-on technical projects spanning gardening automation, home lab infrastructure, DevOps automation, and AI/machine learning.
+**Code and Camera** is a comprehensive documentation site built with MkDocs and the `mkdocs-shadcn` theme. It covers hands-on technical projects spanning gardening automation, home lab infrastructure, DevOps automation, and AI/machine learning.
 
 **Author**: JD Locklin
 **Site URL**: https://codeandcamera.me/
-**Theme**: Material for MkDocs with custom indigo/yellow color scheme
+**Theme**: [mkdocs-shadcn](https://asiffer.github.io/mkdocs-shadcn/) (pinned in `requirements.txt`)
 
 ## Project Purpose
 
@@ -19,7 +19,7 @@ This documentation site serves as a knowledge base and project portfolio for:
 ## Technology Stack
 
 - **MkDocs**: Static site generator
-- **Material Theme**: Modern, responsive documentation theme
+- **`mkdocs-shadcn` theme**: Unofficial shadcn/ui port for MkDocs, with small additions in `docs/stylesheets/extra.css` and a custom footer in `overrides/`. Material for MkDocs is **not** used, so its features (grid cards, icon shortcodes, tags plugin) are unavailable
 - **Python**: MkDocs runtime
 - **Markdown**: Content format with PyMdown extensions
 - **GitHub Actions**: CI/CD automation
@@ -175,7 +175,7 @@ Example pattern:
 
 ### CRITICAL: Do NOT Hardcode Colors
 
-Material for MkDocs **automatically themes Mermaid diagrams** using the site's CSS variables (indigo primary, amber/yellow accent). Diagrams adapt correctly for both dark and light mode.
+`docs/javascripts/mermaid-init.mjs` draws the diagrams with Mermaid's `neutral` theme in light mode and `dark` theme in dark mode, and redraws them when the visitor switches.
 
 **NEVER** add `style` directives with hardcoded fill/stroke colors to Mermaid diagrams. They will look wrong in one or both color modes.
 
@@ -221,12 +221,14 @@ If custom colors are absolutely needed somewhere:
 
 | Purpose | Light Mode | Dark Mode | CSS Variable |
 |---------|-----------|-----------|-------------|
-| Primary | `#3f51b5` (Indigo 500) | `#3f51b5` | `--md-primary-fg-color` |
-| Primary light | `#7986cb` (Indigo 300) | `#7986cb` | `--md-primary-fg-color--light` |
-| Primary dark | `#303f9f` (Indigo 700) | `#303f9f` | `--md-primary-fg-color--dark` |
-| Accent | `#ffc107` (Amber 500) | `#ffeb3b` (Yellow 500) | `--md-accent-fg-color` |
-| Background | `#ffffff` | `#0d1117` | `--md-default-bg-color` |
-| Text | default | `#e3e3e3` | `--md-default-fg-color--light` |
+| Background | White | Near black | `--background` |
+| Text | Near black | Near white | `--foreground` |
+| Muted text | Mid gray | Light gray | `--muted-foreground` |
+| Links, emphasis | Near black | Near white | `--primary` |
+| Panels, code | Very light gray | Dark gray | `--surface` |
+| Borders | Light gray | Translucent white | `--border` |
+
+Use the variables rather than fixed colors, so both modes keep working.
 
 ---
 
@@ -340,19 +342,19 @@ Use content tabs when providing instructions for multiple platforms or tools:
     Instructions for Claude Desktop
 ```
 
+Keep `alternate_style: false` in `mkdocs.yml`: the theme styles only that tab markup.
+
 ## Theme Customization
 
 ### Color Palette
 
-- **Primary**: Indigo (bold, modern)
-- **Accent (Dark Mode)**: Yellow
-- **Accent (Light Mode)**: Amber
-- **Automatic theme toggle** based on system preference
+- **Base**: The theme's own black, white and gray palette
+- **Callouts**: Color marks the type; `note`, `tip` and `question` title colors are set in `extra.css`
+- **Light/dark mode** follows the system preference, with a toggle in the top bar
 
 ### Typography
 
-- **Text**: Inter font family
-- **Code**: JetBrains Mono
+- **Text and headings**: Geist (bundled with the theme)
 
 ### Custom CSS
 
@@ -360,15 +362,14 @@ Located in `docs/stylesheets/extra.css` for brand-specific styling.
 
 ## Navigation Structure
 
-The site uses **tabbed navigation** with the following top-level sections:
+The site shows its full navigation in the **left sidebar**, grouped by section:
 
 ```yaml
 - Home
-- Gardening & Growing
-- Home Lab
-- Automation
-- AI & Machine Learning
-- Admin
+- Start Here
+- Case Studies
+- Guides & Runbooks
+- Explore by Domain   # AI, Automation, Home Lab, Gardening
 ```
 
 Navigation is configured in `mkdocs.yml` under the `nav:` key.
@@ -386,7 +387,7 @@ Example nav entry for a section with posts:
 
 ## Tags System
 
-Tags are hierarchical and configured in `mkdocs.yml`:
+Posts carry tags in frontmatter, but the site does not display them: tag pages need the Material for MkDocs `tags` plugin, which is not installed. It was configured like this:
 
 ```yaml
 plugins:
@@ -410,7 +411,7 @@ Common tag categories:
 
 1. Install dependencies:
    ```bash
-   pip install mkdocs-material pymdown-extensions
+   pip install -r requirements.txt
    ```
 
 2. Serve locally:
@@ -521,7 +522,7 @@ Common issues:
 ## Resources
 
 - [MkDocs Documentation](https://www.mkdocs.org/)
-- [Material for MkDocs](https://squidfunk.github.io/mkdocs-material/)
+- [mkdocs-shadcn](https://asiffer.github.io/mkdocs-shadcn/)
 - [PyMdown Extensions](https://facelessuser.github.io/pymdown-extensions/)
 - [Mermaid Diagrams](https://mermaid.js.org/)
 

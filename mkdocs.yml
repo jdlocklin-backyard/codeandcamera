@@ -49,9 +49,15 @@ nav:
           - gardening/index.md
 
 
-# MkDocs default theme configuration
+# mkdocs-shadcn theme; small additions live in stylesheets/extra.css
 theme:
-  name: mkdocs
+  name: shadcn
+  custom_dir: overrides          # footer with our copyright line
+  # Pages appear under several nav sections, but topbar_sections shows only one
+  # section's pages at a time, which would hide the Case Studies and Guides lists.
+  topbar_sections: false
+  hide_source_files: true        # otherwise every page's raw .md is published
+  show_stargazers: false
 
 # Markdown extensions for rich content
 markdown_extensions:
@@ -71,22 +77,28 @@ markdown_extensions:
   - pymdownx.details
   
   # Code blocks
+  # The theme loads its code colors only when codehilite is listed, and styles
+  # only the .codehilite class. pymdownx.highlight does the actual highlighting.
+  - codehilite
   - pymdownx.highlight:
+      css_class: codehilite
       anchor_linenums: true
       line_spans: __span
       pygments_lang_class: true
       auto_title: true
-  - pymdownx.inlinehilite
+  - pymdownx.inlinehilite:
+      css_class: codehilite
   - pymdownx.snippets
   - pymdownx.superfences:
       custom_fences:
         - name: mermaid
           class: mermaid
-          format: !!python/name:pymdownx.superfences.fence_code_format
+          # A <div>, not <pre><code>, as javascripts/mermaid-init.mjs expects
+          format: !!python/name:pymdownx.superfences.fence_div_format
   
   # Content tabs
   - pymdownx.tabbed:
-      alternate_style: true
+      alternate_style: false     # the theme styles only this markup
       combine_header_slug: true
   
   # Formatting helpers
@@ -125,6 +137,10 @@ extra:
 # Custom CSS
 extra_css:
   - stylesheets/extra.css
+
+# Mermaid diagrams (.mjs so MkDocs loads it as a module)
+extra_javascript:
+  - javascripts/mermaid-init.mjs
 
 # Copyright notice
 copyright: Copyright &copy; 2026 Code and Camera | J Lock
