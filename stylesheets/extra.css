@@ -1,0 +1,144 @@
+/*
+ * Additions to the mkdocs-shadcn theme. Colors come from the theme's own
+ * variables, so light and dark mode both work.
+ */
+
+/* ---------- Page titles and long text ---------- */
+
+/* The theme breaks titles in the middle of words. */
+article #page-header h1 {
+  word-break: normal;
+  overflow-wrap: anywhere;
+}
+
+/* The theme hides the content's own title but keeps a large gap after it. */
+article .typography > h1 + h2 {
+  margin-top: 0;
+}
+
+/* Keep long commands and URLs from stretching the page on phones. */
+article code:not(pre code) {
+  overflow-wrap: anywhere;
+}
+
+/* ---------- Callouts ---------- */
+
+article .admonition > p.admonition-title {
+  display: block;
+  margin-bottom: 0.25rem;
+}
+
+/* The theme leaves these types plain. */
+:root {
+  --cc-note: #2563a8;
+  --cc-tip: #0f766e;
+  --cc-question: #6d4aa8;
+}
+
+.dark {
+  --cc-note: #7db7e8;
+  --cc-tip: #6cc7bd;
+  --cc-question: #bda4e6;
+}
+
+article .admonition.note > .admonition-title,
+article details.note > summary {
+  color: var(--cc-note);
+}
+
+article .admonition.tip > .admonition-title,
+article details.tip > summary {
+  color: var(--cc-tip);
+}
+
+article .admonition.question > .admonition-title,
+article details.question > summary {
+  color: var(--cc-question);
+}
+
+/* ---------- Code block titles ---------- */
+
+article .codehilite > .filename {
+  display: block;
+  padding: 0.5rem 1rem;
+  border-bottom: 1px solid var(--border);
+  color: var(--muted-foreground);
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+/* ---------- Task lists ---------- */
+
+article .task-list {
+  list-style: none;
+  margin-left: 0;
+}
+
+article .task-list-control input {
+  margin-right: 0.4rem;
+  accent-color: var(--primary);
+}
+
+/* ---------- Mermaid diagrams ---------- */
+
+/* Until it is drawn, show the source the way a code block would look. */
+article .mermaid {
+  overflow-x: auto;
+  white-space: pre;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 13px;
+}
+
+article .mermaid.mermaid-ready {
+  white-space: normal;
+  text-align: center;
+}
+
+/* ---------- Phones ---------- */
+
+/* The theme hides search on phones; show it and fit its dialog on screen. */
+@media (max-width: 767.98px) {
+  header div:has(> button.search),
+  header div:has(> div > button.search) {
+    display: flex;
+    flex: none;
+    width: auto;
+  }
+
+  header button.search {
+    width: auto;
+    padding-left: 0.6rem;
+    padding-right: 0.6rem;
+  }
+
+  /* Make room for search: keep the menu icon, drop the word beside it. */
+  #burger-button > span {
+    display: none;
+  }
+
+  /* Wrap long page names instead of running off the screen. */
+  #bottom-sidebar {
+    min-width: 0 !important;
+    width: 100vw;
+    max-width: 100vw;
+  }
+
+  #bottom-sidebar [data-slot="popover-content"] {
+    width: 100%;
+  }
+
+  #search-dialog {
+    width: calc(100vw - 2rem);
+    max-width: none;
+  }
+
+  #search-dialog > div {
+    width: 100%;
+  }
+}
+
+/* The phone menu lists only direct pages, so a section that holds nothing but
+   sub-sections (Explore by Domain) would be an empty heading. */
+#bottom-sidebar .gap-8 > div:not(:has(a)) {
+  display: none;
+}
