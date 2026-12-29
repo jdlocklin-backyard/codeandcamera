@@ -2,11 +2,11 @@
 
 ## Project Overview
 
-**Code and Camera** is a comprehensive documentation site built with MkDocs and its built-in `mkdocs` theme. It covers hands-on technical projects spanning gardening automation, home lab infrastructure, DevOps automation, and AI/machine learning.
+**Code and Camera** is a comprehensive documentation site built with MkDocs and the `mkdocs-shadcn` theme. It covers hands-on technical projects spanning gardening automation, home lab infrastructure, DevOps automation, and AI/machine learning.
 
 **Author**: JD Locklin
 **Site URL**: https://codeandcamera.me/
-**Theme**: Built-in MkDocs theme (Bootstrap 5), styled to look like Cinder
+**Theme**: [mkdocs-shadcn](https://asiffer.github.io/mkdocs-shadcn/) (pinned in `requirements.txt`)
 
 ## Project Purpose
 
@@ -19,7 +19,7 @@ This documentation site serves as a knowledge base and project portfolio for:
 ## Technology Stack
 
 - **MkDocs**: Static site generator
-- **Built-in `mkdocs` theme**: Bootstrap 5, restyled in `docs/stylesheets/extra.css`. Material for MkDocs is **not** used, so its features (grid cards, icon shortcodes, tags plugin) are unavailable
+- **`mkdocs-shadcn` theme**: Unofficial shadcn/ui port for MkDocs, with small additions in `docs/stylesheets/extra.css` and a custom footer in `overrides/`. Material for MkDocs is **not** used, so its features (grid cards, icon shortcodes, tags plugin) are unavailable
 - **Python**: MkDocs runtime
 - **Markdown**: Content format with PyMdown extensions
 - **GitHub Actions**: CI/CD automation
@@ -221,13 +221,14 @@ If custom colors are absolutely needed somewhere:
 
 | Purpose | Light Mode | Dark Mode | CSS Variable |
 |---------|-----------|-----------|-------------|
-| Background | `#ffffff` | `#1d2021` | `--bs-body-bg` |
-| Text | `#343838` | `#d5dada` | `--bs-body-color` |
-| Muted text | `#5f6b6e` | `#a3adaf` | `--cc-muted` |
-| Headings | `#222222` | `#f2f5f5` | `--cc-heading` |
-| Links | `#2f6fa8` | `#7db7e8` | `--bs-link-color` |
-| Panels, code | `#fcfdff` | `#262a2b` | `--cc-surface` |
-| Borders | `#e3e7ea` | `#3c4344` | `--cc-border` |
+| Background | White | Near black | `--background` |
+| Text | Near black | Near white | `--foreground` |
+| Muted text | Mid gray | Light gray | `--muted-foreground` |
+| Links, emphasis | Near black | Near white | `--primary` |
+| Panels, code | Very light gray | Dark gray | `--surface` |
+| Borders | Light gray | Translucent white | `--border` |
+
+Use the variables rather than fixed colors, so both modes keep working.
 
 ---
 
@@ -341,22 +342,19 @@ Use content tabs when providing instructions for multiple platforms or tools:
     Instructions for Claude Desktop
 ```
 
-Tabs rely on `alternate_style: false` in `mkdocs.yml` and the tab rules in `extra.css`. Change them together.
+Keep `alternate_style: false` in `mkdocs.yml`: the theme styles only that tab markup.
 
 ## Theme Customization
 
 ### Color Palette
 
-- **Top bar**: Charcoal `#343838` with a pale line beneath
-- **Page**: White in light mode, near-black charcoal in dark mode
-- **Links**: Blue
+- **Base**: The theme's own black, white and gray palette
+- **Callouts**: Color marks the type; `note`, `tip` and `question` title colors are set in `extra.css`
 - **Light/dark mode** follows the system preference, with a toggle in the top bar
 
 ### Typography
 
-- **Headings and menus**: Inter
-- **Body text**: Open Sans
-- **Code**: System monospace
+- **Text and headings**: Geist (bundled with the theme)
 
 ### Custom CSS
 
@@ -364,15 +362,14 @@ Located in `docs/stylesheets/extra.css` for brand-specific styling.
 
 ## Navigation Structure
 
-The site uses **tabbed navigation** with the following top-level sections:
+The site shows its full navigation in the **left sidebar**, grouped by section:
 
 ```yaml
 - Home
-- Gardening & Growing
-- Home Lab
-- Automation
-- AI & Machine Learning
-- Admin
+- Start Here
+- Case Studies
+- Guides & Runbooks
+- Explore by Domain   # AI, Automation, Home Lab, Gardening
 ```
 
 Navigation is configured in `mkdocs.yml` under the `nav:` key.
@@ -525,7 +522,7 @@ Common issues:
 ## Resources
 
 - [MkDocs Documentation](https://www.mkdocs.org/)
-- [Built-in MkDocs theme options](https://www.mkdocs.org/user-guide/choosing-your-theme/#mkdocs)
+- [mkdocs-shadcn](https://asiffer.github.io/mkdocs-shadcn/)
 - [PyMdown Extensions](https://facelessuser.github.io/pymdown-extensions/)
 - [Mermaid Diagrams](https://mermaid.js.org/)
 

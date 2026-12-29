@@ -23,7 +23,7 @@ codeandcamera/
 │   └── workflows/ci.yml       # CI/CD: strict build + deploy to GitHub Pages
 ├── docs/
 │   ├── index.md                # Homepage
-│   ├── stylesheets/extra.css   # Custom CSS (Cinder-style look)
+│   ├── stylesheets/extra.css   # Small additions to the theme
 │   ├── homelab/                # Home lab posts
 │   ├── ai/                     # AI & ML posts
 │   ├── gardening/              # Gardening automation (planned)
@@ -36,12 +36,12 @@ codeandcamera/
 
 ## Features
 
-- **Built-in MkDocs theme** (Bootstrap 5) styled to look like [Cinder](https://github.com/chrissimpkins/cinder)
+- **[mkdocs-shadcn](https://asiffer.github.io/mkdocs-shadcn/) theme** with a clean black-and-white look
 - **Dark/Light Mode** that follows the system preference, with a manual toggle
 - **Full-text search** with highlighting and suggestions
 - **Mermaid diagrams** for architecture and workflow visualizations
 - **Content tabs** for multi-platform instructions
-- **Code blocks** with syntax highlighting and titles
+- **Code blocks** with syntax highlighting, titles, and copy button
 - **CI/CD** via GitHub Actions with `--strict` build validation
 
 ## Local Development

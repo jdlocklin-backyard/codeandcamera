@@ -1,412 +1,144 @@
 /*
- * Cinder look for the built-in MkDocs theme (Bootstrap 5).
- * Based on Cinder, copyright 2015 Christopher Simpkins, MIT License:
- * https://github.com/chrissimpkins/cinder
- * Cinder has no dark mode; the dark palette here is our own.
+ * Additions to the mkdocs-shadcn theme. Colors come from the theme's own
+ * variables, so light and dark mode both work.
  */
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Open+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap");
 
-/* ---------- Palette ---------- */
+/* ---------- Page titles and long text ---------- */
 
-:root,
-[data-bs-theme="light"] {
-  --cc-heading: #222222;
-  --cc-surface: #fcfdff;
-  --cc-stripe: #f6f9fc;
-  --cc-border: #e3e7ea;
-  --cc-nav-line: #ebf2f2;
-  --cc-muted: #5f6b6e;
-
-  --cc-blue: #2f6fa8;
-  --cc-green: #3a7d3a;
-  --cc-teal: #1f7a8c;
-  --cc-amber: #9a6206;
-  --cc-red: #b93a36;
-  --cc-purple: #6f4fa3;
-
-  --bs-body-bg: #ffffff;
-  --bs-body-bg-rgb: 255, 255, 255;
-  --bs-body-color: #343838;
-  --bs-body-color-rgb: 52, 56, 56;
-  --bs-border-color: var(--cc-border);
-  --bs-link-color: #2f6fa8;
-  --bs-link-color-rgb: 47, 111, 168;
-  --bs-link-hover-color: #1f4e79;
-  --bs-link-hover-color-rgb: 31, 78, 121;
+/* The theme breaks titles in the middle of words. */
+article #page-header h1 {
+  word-break: normal;
+  overflow-wrap: anywhere;
 }
 
-[data-bs-theme="dark"] {
-  --cc-heading: #f2f5f5;
-  --cc-surface: #262a2b;
-  --cc-stripe: #232728;
-  --cc-border: #3c4344;
-  --cc-nav-line: #343b3c;
-  --cc-muted: #a3adaf;
-
-  --cc-blue: #7db7e8;
-  --cc-green: #86cc86;
-  --cc-teal: #74c7d6;
-  --cc-amber: #edb95e;
-  --cc-red: #f08f8b;
-  --cc-purple: #bda4e6;
-
-  --bs-body-bg: #1d2021;
-  --bs-body-bg-rgb: 29, 32, 33;
-  --bs-body-color: #d5dada;
-  --bs-body-color-rgb: 213, 218, 218;
-  --bs-border-color: var(--cc-border);
-  --bs-link-color: #7db7e8;
-  --bs-link-color-rgb: 125, 183, 232;
-  --bs-link-hover-color: #a9d0f1;
-  --bs-link-hover-color-rgb: 169, 208, 241;
-}
-
-/* ---------- Page and type ---------- */
-
-body {
-  font-family: "Open Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
-  font-size: 16px;
-  line-height: 1.7;
-}
-
-/* The theme paints a faint grid behind the page; Cinder's page is plain. */
-body::before {
-  background: var(--bs-body-bg);
-}
-
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
-  font-family: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
-  color: var(--cc-heading);
-}
-
-h1 {
-  font-size: clamp(1.9rem, 4vw, 2.4rem);
-  font-weight: 700;
-  margin-bottom: 1rem;
-}
-
-h2 {
-  font-size: clamp(1.45rem, 3vw, 1.8rem);
-  font-weight: 700;
-  margin-top: 2.2rem;
-}
-
-h3 {
-  font-size: 1.35rem;
-  font-weight: 500;
-  margin-top: 1.7rem;
-}
-
-h4 {
-  font-size: 1.15rem;
-  font-weight: 500;
-  font-style: italic;
-  margin-top: 1.25rem;
-}
-
-hr {
-  border-top-color: var(--cc-border);
-}
-
-blockquote {
-  border-left-color: var(--cc-border);
-  color: var(--cc-muted);
-}
-
-footer {
-  color: var(--cc-muted);
-  font-size: 0.85rem;
-  font-weight: 400;
-}
-
-/* ---------- Top bar ---------- */
-
-.navbar.bg-dark {
-  background: #343838 !important; /* also clears the theme's gradient */
-  border-bottom: 8px solid var(--cc-nav-line);
-  font-family: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
-  font-size: 0.95rem;
-}
-
-.navbar.bg-dark .nav-link {
-  color: #d3dada;
-}
-
-.navbar.bg-dark .nav-link:hover,
-.navbar.bg-dark .nav-link:focus,
-.navbar.bg-dark .nav-link.active,
-.navbar.bg-dark .nav-link.show {
-  color: #ffffff;
-}
-
-.navbar.bg-dark .nav-link.disabled {
-  color: #8b9596;
-}
-
-/* Keep the menu on one line on small laptops (n and p keys still work). */
-@media (min-width: 992px) and (max-width: 1199.98px) {
-  .navbar.bg-dark .nav-link {
-    padding-left: 6px;
-    padding-right: 6px;
-  }
-
-  .navbar .nav-item:has(> [rel="prev"]),
-  .navbar .nav-item:has(> [rel="next"]) {
-    display: none;
-  }
-}
-
-.dropdown-menu {
-  --bs-dropdown-link-active-bg: #343838;
-  --bs-dropdown-link-active-color: #ffffff;
-  font-size: 0.95rem;
-}
-
-[data-bs-theme="dark"] .dropdown-menu {
-  --bs-dropdown-link-active-bg: #4a5253;
-}
-
-/* The theme's sub-menu arrow is white, so it vanishes on a light menu. */
-.dropdown-submenu > a:not(.open)::after,
-.dropdown-submenu:hover > a:not(.open)::after {
-  border-left-color: var(--cc-muted);
-}
-
-/* ---------- Page outline ---------- */
-
-.bs-sidebar.card {
-  background-color: var(--cc-surface);
-  border-color: var(--cc-border);
-}
-
-.bs-sidebar .nav > li > a {
-  color: var(--cc-muted);
-  font-family: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
-  font-size: 13px;
-}
-
-.bs-sidebar .nav > li > a:hover,
-.bs-sidebar .nav > li > a.active {
-  color: var(--bs-link-color);
-}
-
-/* ---------- Code ---------- */
-
-pre {
-  background-color: var(--cc-surface);
-  border-radius: 4px;
-  margin: 1.5rem 0;
-  padding: 0.6rem;
-}
-
-code {
-  background-color: var(--cc-surface);
-}
-
-pre code,
-pre code.hljs {
-  background: transparent;
-  font-size: 13px;
-  line-height: 1.6;
-}
-
-.highlight .filename {
-  display: block;
-  margin-top: 1.5rem;
-  padding: 0.35rem 0.9rem;
-  background-color: var(--cc-stripe);
-  border: 1px solid var(--cc-border);
-  border-bottom: 0;
-  border-radius: 4px 4px 0 0;
-  color: var(--cc-muted);
-  font-family: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
-  font-size: 0.8rem;
-  font-weight: 500;
-}
-
-.highlight .filename + pre {
+/* The theme hides the content's own title but keeps a large gap after it. */
+article .typography > h1 + h2 {
   margin-top: 0;
-  border-radius: 0 0 4px 4px;
 }
 
-/* ---------- Tables ---------- */
-
-/* Wide tables scroll on their own instead of stretching the page. */
-[role="main"] table {
-  display: block;
-  width: fit-content;
-  max-width: 100%;
-  overflow-x: auto;
-}
-
-.table {
-  --bs-table-color: var(--bs-body-color);
-  --bs-table-striped-bg: var(--cc-stripe);
-  --bs-table-striped-color: var(--bs-body-color);
-}
-
-.table thead th {
-  color: var(--cc-heading);
-  font-family: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+/* Keep long commands and URLs from stretching the page on phones. */
+article code:not(pre code) {
+  overflow-wrap: anywhere;
 }
 
 /* ---------- Callouts ---------- */
 
-.admonition,
-details {
-  --cc-callout: var(--cc-muted);
-  padding: 1.1rem 1.25rem;
-  margin: 1.25rem 0;
-  background-color: var(--cc-surface) !important;
-  border: 1px solid var(--cc-border) !important;
-  border-left: 5px solid var(--cc-callout) !important;
-  border-radius: 3px;
-  color: var(--bs-body-color) !important;
-}
-
-.admonition-title,
-summary {
-  color: var(--cc-callout);
-  font-family: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
-  font-size: 1.1rem;
-  font-weight: 500;
-  margin-bottom: 0.3rem;
-}
-
-.admonition > :last-child,
-details > :last-child {
-  margin-bottom: 0;
-}
-
-.admonition.note,
-.admonition.info,
-details.note,
-details.info {
-  --cc-callout: var(--cc-blue);
-}
-
-.admonition.success,
-details.success {
-  --cc-callout: var(--cc-green);
-}
-
-.admonition.tip,
-details.tip {
-  --cc-callout: var(--cc-teal);
-}
-
-.admonition.question,
-details.question {
-  --cc-callout: var(--cc-purple);
-}
-
-.admonition.warning,
-.admonition.caution,
-details.warning,
-details.caution {
-  --cc-callout: var(--cc-amber);
-}
-
-.admonition.danger,
-.admonition.error,
-details.danger,
-details.error {
-  --cc-callout: var(--cc-red);
-}
-
-/* ---------- Content tabs (pymdownx.tabbed, alternate_style: false) ---------- */
-
-/* Markup is input, label, panel, repeated. `order` puts all labels first. */
-.tabbed-set {
-  position: relative;
-  display: flex;
-  flex-wrap: wrap;
-  margin: 1.5rem 0;
-}
-
-/* Hidden visually but still reachable by keyboard. */
-.tabbed-set > input {
-  position: absolute;
-  opacity: 0;
-  pointer-events: none;
-}
-
-.tabbed-set > label {
-  order: 1;
-  padding: 0.5rem 1rem;
-  border-bottom: 3px solid transparent;
-  color: var(--cc-muted);
-  cursor: pointer;
-  font-family: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
-  font-size: 0.9rem;
-  font-weight: 500;
-}
-
-.tabbed-set > label:hover {
-  color: var(--cc-heading);
-}
-
-.tabbed-set > input:checked + label {
-  border-bottom-color: var(--bs-link-color);
-  color: var(--bs-link-color);
-}
-
-.tabbed-set > input:focus-visible + label {
-  outline: 2px solid var(--bs-link-color);
-  outline-offset: -2px;
-}
-
-.tabbed-set > .tabbed-content {
-  order: 2;
-  display: none;
-  width: 100%;
-  min-width: 0;
-  padding-top: 1rem;
-  border-top: 1px solid var(--cc-border);
-}
-
-.tabbed-set > input:checked + label + .tabbed-content {
+article .admonition > p.admonition-title {
   display: block;
+  margin-bottom: 0.25rem;
 }
 
-.tabbed-content > :first-child,
-.tabbed-content > .highlight:first-child > :first-child {
-  margin-top: 0;
+/* The theme leaves these types plain. */
+:root {
+  --cc-note: #2563a8;
+  --cc-tip: #0f766e;
+  --cc-question: #6d4aa8;
+}
+
+.dark {
+  --cc-note: #7db7e8;
+  --cc-tip: #6cc7bd;
+  --cc-question: #bda4e6;
+}
+
+article .admonition.note > .admonition-title,
+article details.note > summary {
+  color: var(--cc-note);
+}
+
+article .admonition.tip > .admonition-title,
+article details.tip > summary {
+  color: var(--cc-tip);
+}
+
+article .admonition.question > .admonition-title,
+article details.question > summary {
+  color: var(--cc-question);
+}
+
+/* ---------- Code block titles ---------- */
+
+article .codehilite > .filename {
+  display: block;
+  padding: 0.5rem 1rem;
+  border-bottom: 1px solid var(--border);
+  color: var(--muted-foreground);
+  font-size: 0.8rem;
+  font-weight: 500;
 }
 
 /* ---------- Task lists ---------- */
 
-.task-list {
+article .task-list {
   list-style: none;
-  padding-left: 0.25rem;
+  margin-left: 0;
 }
 
-.task-list .task-list {
-  padding-left: 1.5rem;
-}
-
-.task-list-control input {
+article .task-list-control input {
   margin-right: 0.4rem;
-  accent-color: var(--cc-blue);
+  accent-color: var(--primary);
 }
 
 /* ---------- Mermaid diagrams ---------- */
 
 /* Until it is drawn, show the source the way a code block would look. */
-.mermaid {
-  margin: 1.5rem 0;
+article .mermaid {
   overflow-x: auto;
   white-space: pre;
-  font-family: SFMono-Regular, Menlo, Consolas, monospace;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   font-size: 13px;
 }
 
-.mermaid.mermaid-ready {
+article .mermaid.mermaid-ready {
   white-space: normal;
   text-align: center;
+}
+
+/* ---------- Phones ---------- */
+
+/* The theme hides search on phones; show it and fit its dialog on screen. */
+@media (max-width: 767.98px) {
+  header div:has(> button.search),
+  header div:has(> div > button.search) {
+    display: flex;
+    flex: none;
+    width: auto;
+  }
+
+  header button.search {
+    width: auto;
+    padding-left: 0.6rem;
+    padding-right: 0.6rem;
+  }
+
+  /* Make room for search: keep the menu icon, drop the word beside it. */
+  #burger-button > span {
+    display: none;
+  }
+
+  /* Wrap long page names instead of running off the screen. */
+  #bottom-sidebar {
+    min-width: 0 !important;
+    width: 100vw;
+    max-width: 100vw;
+  }
+
+  #bottom-sidebar [data-slot="popover-content"] {
+    width: 100%;
+  }
+
+  #search-dialog {
+    width: calc(100vw - 2rem);
+    max-width: none;
+  }
+
+  #search-dialog > div {
+    width: 100%;
+  }
+}
+
+/* The phone menu lists only direct pages, so a section that holds nothing but
+   sub-sections (Explore by Domain) would be an empty heading. */
+#bottom-sidebar .gap-8 > div:not(:has(a)) {
+  display: none;
 }

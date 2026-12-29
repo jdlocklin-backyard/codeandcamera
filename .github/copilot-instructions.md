@@ -1,12 +1,12 @@
 # Copilot Instructions for Code and Camera
 
-This is a MkDocs documentation site (built-in `mkdocs` theme, not Material) at https://codeandcamera.me/
+This is a MkDocs documentation site (`mkdocs-shadcn` theme, not Material) at https://codeandcamera.me/
 
 ## Quick Reference
 
 - **Full instructions**: See `CLAUDE.MD` in the project root for complete content creation guidelines, author preferences, Mermaid diagram rules, and post structure templates.
 - **Post template**: See `docs/templates/project-template.md`
-- **Theme**: Cinder-style look in `docs/stylesheets/extra.css`, auto dark/light mode with a toggle
+- **Theme**: `mkdocs-shadcn` with additions in `docs/stylesheets/extra.css`, auto dark/light mode with a toggle
 
 ## Critical Rules
 

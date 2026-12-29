@@ -49,16 +49,15 @@ nav:
           - gardening/index.md
 
 
-# MkDocs default theme, styled to look like Cinder in stylesheets/extra.css
+# mkdocs-shadcn theme; small additions live in stylesheets/extra.css
 theme:
-  name: mkdocs
-  nav_style: dark
-  color_mode: auto               # follow the visitor's system setting
-  user_color_mode_toggle: true
-  # Leave highlightjs on: the theme's dark mode script errors without it
-  highlightjs: true
-  hljs_languages:                # not in the default highlight.js bundle
-    - powershell
+  name: shadcn
+  custom_dir: overrides          # footer with our copyright line
+  # Pages appear under several nav sections, but topbar_sections shows only one
+  # section's pages at a time, which would hide the Case Studies and Guides lists.
+  topbar_sections: false
+  hide_source_files: true        # otherwise every page's raw .md is published
+  show_stargazers: false
 
 # Markdown extensions for rich content
 markdown_extensions:
@@ -78,23 +77,28 @@ markdown_extensions:
   - pymdownx.details
   
   # Code blocks
+  # The theme loads its code colors only when codehilite is listed, and styles
+  # only the .codehilite class. pymdownx.highlight does the actual highlighting.
+  - codehilite
   - pymdownx.highlight:
+      css_class: codehilite
       anchor_linenums: true
       line_spans: __span
       pygments_lang_class: true
       auto_title: true
-  - pymdownx.inlinehilite
+  - pymdownx.inlinehilite:
+      css_class: codehilite
   - pymdownx.snippets
   - pymdownx.superfences:
       custom_fences:
         - name: mermaid
           class: mermaid
-          # A <div>, not <pre><code>, so highlight.js leaves diagrams alone
+          # A <div>, not <pre><code>, as javascripts/mermaid-init.mjs expects
           format: !!python/name:pymdownx.superfences.fence_div_format
   
   # Content tabs
   - pymdownx.tabbed:
-      alternate_style: false     # this markup needs only CSS (see extra.css)
+      alternate_style: false     # the theme styles only this markup
       combine_header_slug: true
   
   # Formatting helpers

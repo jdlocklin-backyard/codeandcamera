@@ -9,7 +9,8 @@ if (diagrams.length > 0) {
   // Rendering replaces the source text, so keep it for redraws.
   const sources = diagrams.map((el) => el.textContent);
   const root = document.documentElement;
-  const currentMode = () => root.getAttribute("data-bs-theme");
+  const currentMode = () =>
+    root.classList.contains("dark") ? "dark" : "light";
 
   try {
     const { default: mermaid } = await import(MERMAID_URL);
@@ -34,7 +35,7 @@ if (diagrams.length > 0) {
       if (currentMode() === drawnMode) return;
       drawnMode = currentMode();
       queue = queue.then(draw);
-    }).observe(root, { attributes: true, attributeFilter: ["data-bs-theme"] });
+    }).observe(root, { attributes: true, attributeFilter: ["class"] });
   } catch (error) {
     // The diagram source stays readable on the page.
     console.error("Mermaid could not be loaded:", error);
