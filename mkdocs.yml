@@ -49,9 +49,16 @@ nav:
           - gardening/index.md
 
 
-# MkDocs default theme configuration
+# MkDocs default theme, styled to look like Cinder in stylesheets/extra.css
 theme:
   name: mkdocs
+  nav_style: dark
+  color_mode: auto               # follow the visitor's system setting
+  user_color_mode_toggle: true
+  # Leave highlightjs on: the theme's dark mode script errors without it
+  highlightjs: true
+  hljs_languages:                # not in the default highlight.js bundle
+    - powershell
 
 # Markdown extensions for rich content
 markdown_extensions:
@@ -82,11 +89,12 @@ markdown_extensions:
       custom_fences:
         - name: mermaid
           class: mermaid
-          format: !!python/name:pymdownx.superfences.fence_code_format
+          # A <div>, not <pre><code>, so highlight.js leaves diagrams alone
+          format: !!python/name:pymdownx.superfences.fence_div_format
   
   # Content tabs
   - pymdownx.tabbed:
-      alternate_style: true
+      alternate_style: false     # this markup needs only CSS (see extra.css)
       combine_header_slug: true
   
   # Formatting helpers
@@ -125,6 +133,10 @@ extra:
 # Custom CSS
 extra_css:
   - stylesheets/extra.css
+
+# Mermaid diagrams (.mjs so MkDocs loads it as a module)
+extra_javascript:
+  - javascripts/mermaid-init.mjs
 
 # Copyright notice
 copyright: Copyright &copy; 2026 Code and Camera | J Lock

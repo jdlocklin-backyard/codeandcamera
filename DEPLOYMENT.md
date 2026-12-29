@@ -9,7 +9,7 @@ The CI/CD pipeline (`.github/workflows/ci.yml`) is triggered on every push to `m
 1. Checks out the repository code
 2. Sets up Python environment
 3. Caches dependencies for faster builds
-4. Installs mkdocs-material
+4. Installs the packages in `requirements.txt`
 5. Builds the documentation
 6. Deploys to GitHub Pages
 
